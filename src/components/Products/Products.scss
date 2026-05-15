@@ -1,0 +1,254 @@
+.products {
+  padding: 60px 0;
+  background-color: #fff;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  /* --- HEADER --- */
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; // Выравнивание по верху, так как табы ниже
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  &__title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #252B42;
+    margin: 0;
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 20px;
+    
+    .tab {
+      background: none;
+      border: none;
+      font-size: 16px;
+      font-weight: 500;
+      color: #737373;
+      cursor: pointer;
+      padding-bottom: 5px;
+      position: relative;
+      transition: color 0.3s;
+
+      &.active, &:hover {
+        color: #F46542; // Оранжевый
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 2px;
+          background-color: #F46542;
+        }
+      }
+    }
+  }
+
+  .shop-all-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border: 1px solid #252B42;
+    background: transparent;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+
+    &:hover {
+      background-color: #252B42;
+      color: #fff;
+    }
+  }
+
+  /* --- GRID --- */
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); // 4 колонки
+    gap: 30px;
+  }
+
+  /* --- CARD --- */
+  .product-card {
+    background-color: #F5F1EB; // Светлый фон карточки
+    border-radius: 10px; // Скругление углов карточки
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    &__image-wrapper {
+      position: relative;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+
+      img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+      }
+
+      .badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #fff;
+        
+        &--new { background-color: #23A6F0; } // Синий
+        &--sold { background-color: #252B42; } // Темный
+        &--sale { background-color: #E77C40; } // Оранжево-красный
+      }
+    }
+
+    &__info {
+      margin-bottom: 15px;
+    }
+
+    &__title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #252B42;
+      margin: 0 0 5px 0;
+    }
+
+    &__rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+      
+      img { width: 14px; }
+      span { 
+        font-size: 12px; 
+        color: #737373; 
+      }
+    }
+
+    &__price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #E8963E; // Оранжевая цена
+      margin: 0;
+    }
+
+    &__actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto; // Прижимает кнопки к низу
+
+      .add-to-cart {
+        flex-grow: 1;
+        padding: 10px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        // Стиль по умолчанию (белый с рамкой)
+        background-color: #fff;
+        border: 1px solid #ddd;
+        color: #252B42;
+
+        &:hover {
+          border-color: #F46542;
+          color: #F46542;
+        }
+
+        // Стиль для первой карточки (заполненный)
+        &.btn-filled {
+          background-color: #F46542;
+          border-color: #F46542;
+          color: #fff;
+          
+          &:hover {
+            background-color: #d95535;
+          }
+        }
+      }
+
+      .wishlist-btn {
+        width: 40px;
+        height: 40px; // Квадратная кнопка
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background: #fff;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        img {
+          width: 18px;
+          filter: invert(40%); // Серая иконка
+        }
+
+        &:hover {
+          border-color: #F46542;
+          img {
+            filter: invert(35%) sepia(85%) saturate(1000%) hue-rotate(340deg) brightness(100%) contrast(100%); // Оранжевая иконка при наведении
+          }
+        }
+      }
+    }
+  }
+}
+
+// Адаптив
+@media (max-width: 992px) {
+  .products {
+    &__grid {
+      grid-template-columns: repeat(2, 1fr); // 2 колонки на планшете
+    }
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    &__header-left {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .products {
+    &__grid {
+      grid-template-columns: 1fr; // 1 колонка на мобильном
+    }
+  }
+}

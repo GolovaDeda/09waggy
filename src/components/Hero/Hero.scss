@@ -1,0 +1,146 @@
+.hero {
+  background-color: #F5F1EB; // Светлый бежевый фон как на макете
+  padding: 60px 0;
+  overflow: hidden;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 400px;
+  }
+
+  /* Блок с картинкой */
+  &__image-wrapper {
+    position: relative;
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    // Декоративный круг на заднем плане
+    .hero__circle {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background-color: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .hero__dog {
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      height: auto;
+      // Небольшая анимация при наведении (опционально)
+      transition: transform 0.3s ease;
+      &:hover {
+        transform: scale(1.02);
+      }
+    }
+  }
+
+  /* Блок с текстом */
+  &__info {
+    width: 50%;
+    padding-left: 20px;
+  }
+
+  &__discount {
+    display: block;
+    color: #E8963E; // Оранжевый цвет
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+  }
+
+  &__title {
+    font-family: 'Inter', sans-serif; // Шрифт как на макете (или sans-serif)
+    font-size: 48px;
+    font-weight: 700;
+    color: #252B42;
+    line-height: 1.2;
+    margin: 0 0 30px 0;
+
+    span {
+      color: #E8963E; // Слово "Your Pets" оранжевое
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border: 1px solid #252B42;
+    background: transparent;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #252B42;
+      color: #fff;
+      
+      svg path {
+        stroke: #fff;
+      }
+    }
+
+    svg {
+      transition: stroke 0.3s ease;
+    }
+  }
+
+  &__pagination {
+    margin-top: 40px;
+    display: flex;
+    gap: 10px;
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid #252B42;
+      background-color: transparent;
+      cursor: pointer;
+
+      &.active {
+        background-color: #252B42;
+      }
+    }
+  }
+}
+
+// Адаптив для мобильных устройств
+@media (max-width: 992px) {
+  .hero {
+    &__content {
+      flex-direction: column;
+      text-align: center;
+    }
+    &__image-wrapper, &__info {
+      width: 100%;
+    }
+    &__info {
+      padding-left: 0;
+      margin-top: 30px;
+    }
+    &__image-wrapper {
+      .hero__circle {
+        width: 250px;
+        height: 250px;
+      }
+    }
+  }
+}
