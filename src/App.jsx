@@ -8,7 +8,7 @@ import Products from './components/Products/Products.jsx'
 import Email from './components/Email/Email.jsx'
 import Gallery from './components/Gallery/Gallery.jsx'
 import Footer from './components/Footer/Footer.jsx'
-import Cart from './components/Cart/Cart.jsx' // <--- Импорт компонента Cart
+import Cart from './components/Cart/Cart.jsx' 
 import Favorite from './components/Favorite/Favorite.jsx'
 
 function App() {
@@ -17,10 +17,9 @@ function App() {
   return (
     <div className="app">
       <Header onSearch={setFilterText} />
-      
-      {/* Настройка маршрутов */}
+   
       <Routes>
-        {/* Главная страница */}
+        
         <Route path="/" element={
           <>
             <Hero />
@@ -30,7 +29,7 @@ function App() {
           </>
         } />
         
-        {/* Страница корзины */}
+        
         <Route path="/cart" element={<Cart />} />
         <Route path="/favorite" element={<Favorite />} />
       </Routes>

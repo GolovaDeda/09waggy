@@ -4,7 +4,7 @@ import './Email.scss';
 const Email = () => {
   return (
     <section className="email-section">
-      {/* Фоновые элементы (лапки) */}
+   
       <div className="paw-print paw-1"></div>
       <div className="paw-print paw-2"></div>
 

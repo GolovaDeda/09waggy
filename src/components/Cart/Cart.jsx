@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './Cart.scss';
-import formatPrice from '../../utils/data.js'; // Импортируем форматтер
+import formatPrice from '../../utils/data.js'; 
 import cartIcon from '../../assets/img/cart.png';
 
-// Компонент корзины
+
 const Cart = () => {
-  // Состояние корзины (загружаем из localStorage или пустой массив)
+ 
   const [cart, setCart] = useState(() => {
     const savedCart = localStorage.getItem('cart');
     return savedCart ? JSON.parse(savedCart) : [];
@@ -14,31 +14,31 @@ const Cart = () => {
 
   const [selectedProducts, setSelectedProducts] = useState([]);
 
-  // Сохраняем корзину в localStorage при любом изменении
+ 
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(cart));
   }, [cart]);
 
-  // --- Функции управления корзиной ---
+  
 
-  // Удаление одного товара
+  
   const deleteProduct = (id) => {
     setCart((prevCart) => prevCart.filter((product) => product.id !== id));
   };
 
-  // Удаление выбранных товаров
+
   const deleteSelectedProducts = () => {
     setCart((prevCart) => prevCart.filter((product) => !selectedProducts.includes(product.id)));
     setSelectedProducts([]);
   };
 
-  // Удаление всех товаров
+ 
   const deleteAllProducts = () => {
     setCart([]);
     setSelectedProducts([]);
   };
 
-  // Увеличение количества
+ 
   const increaseCount = (id) => {
     setCart((prevCart) =>
       prevCart.map((product) =>
@@ -49,7 +49,7 @@ const Cart = () => {
     );
   };
 
-  // Уменьшение количества
+
   const decreaseCount = (id) => {
     setCart((prevCart) =>
       prevCart.map((product) =>
@@ -60,7 +60,7 @@ const Cart = () => {
     );
   };
 
-  // Ручное изменение количества
+
   const changeCount = (id, value) => {
     const newCount = Math.max(1, Math.min(100, parseInt(value) || 1));
     setCart((prevCart) =>
@@ -72,14 +72,14 @@ const Cart = () => {
     );
   };
 
-  // Выбор/снятие выбора товара (чекбокс)
+ 
   const toggleSelection = (id) => {
     setSelectedProducts((prev) =>
       prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id]
     );
   };
 
-  // Выбрать все
+  
   const toggleSelectAll = () => {
     if (selectedProducts.length === cart.length) {
       setSelectedProducts([]);
@@ -88,21 +88,21 @@ const Cart = () => {
     }
   };
 
-  // Форматирование цены (например, 1000 -> 1 000 ₽)
+
   const formatPrice = (price) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
   };
 
-  // Подсчет итогов
+ 
   const totalPrice = cart.reduce((sum, product) => sum + product.priceTotal, 0);
   const totalCount = cart.reduce((sum, product) => sum + product.count, 0);
 
-  // --- Рендер: Если корзина пуста ---
+  
   if (cart.length === 0) {
     
   }
 
-  // --- Рендер: Если в корзине есть товары ---
+ 
   return (
     <section className="cart">
       <div className="container cart_container">
@@ -119,7 +119,7 @@ const Cart = () => {
           </div>
         </div>
 
-        {/* Таблица товаров */}
+  
         <div className="cart__table-wrapper cart">
           <div className="cart__table">
             
@@ -154,7 +154,7 @@ const Cart = () => {
                       <button className="cart__count-btn" onClick={() => increaseCount(product.id)} disabled={product.count >= 100}>+</button>
                     </div>
                   </div>
-                  {/* <div className="cart__td cart__total">{formatPrice(product.priceTotal)}</div> */}
+                  
                   <div className="cart__td">
                     <button className="cart__delete-btn" onClick={() => deleteProduct(product.id)}></button>
                   </div>
@@ -164,12 +164,12 @@ const Cart = () => {
           </div>
         </div>
 
-        {/* Итого */}
+       
         <div className="cart__footer">
           <div className="cart__summary">
             <span className="cart__summary-text">Total:</span>
             <span className="cart__summary-count">{totalCount} items</span>
-            {/* <span className="cart__summary-price">{formatPrice(totalPrice)}</span> */}
+          
           </div>
           <button className="cart__checkout-btn">CHECKOUT</button>
         </div>

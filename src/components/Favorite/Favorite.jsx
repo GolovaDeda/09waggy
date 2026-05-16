@@ -9,24 +9,23 @@ const Favorite = () => {
     return saved ? JSON.parse(saved) : [];
   });
 
-  // Удаление из избранного
   const removeFromWishlist = (id) => {
     setWishlist((prev) => prev.filter(item => item.id !== id));
   };
 
-  // Очистить всё избранное
+
   const clearWishlist = () => {
     setWishlist([]);
   };
 
-  // Сохраняем при изменении
+
   useEffect(() => {
     localStorage.setItem('wishlist', JSON.stringify(wishlist));
   }, [wishlist]);
 
-  // Форматирование цены
+
   const formatPrice = (price) => {
-    return price; // или используйте ваш форматтер
+    return price; 
   };
 
   if (wishlist.length === 0) {

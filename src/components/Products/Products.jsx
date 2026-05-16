@@ -40,7 +40,11 @@ const addToCart = (product) => {
   }
   
   localStorage.setItem('cart', JSON.stringify(existingCart));
-  alert('Товар добавлен в корзину!');
+  
+ 
+  window.dispatchEvent(new Event('cartUpdated'));
+  
+ 
 };
 
 // Компонент карточки товара
@@ -101,20 +105,25 @@ const Products = ({ filterText = '' }) => {
   }, [wishlist]);
 
   // Функция добавления/удаления из избранного
-  const toggleWishlist = (product) => {
-    setWishlist((prev) => {
-      const exists = prev.find(item => item.id === product.id);
-      if (exists) {
-        // Удаляем из избранного
-        return prev.filter(item => item.id !== product.id);
-      } else {
-        // Добавляем в избранное
-        return [...prev, product];
-      }
-    });
-  };
+ const toggleWishlist = (product) => {
+  setWishlist((prev) => {
+    const exists = prev.find(item => item.id === product.id);
+    let newWishlist;
+    
+    if (exists) {
+      newWishlist = prev.filter(item => item.id !== product.id);
+    } else {
+      newWishlist = [...prev, product];
+    }
+    
+   
+    window.dispatchEvent(new Event('wishlistUpdated'));
+    
+    return newWishlist;
+  });
+};
 
-  // Фильтрация товаров по поиску
+
   const filteredProducts = productsData.filter(product => {
     return product.title.toLowerCase().includes(filterText.toLowerCase());
   });
@@ -123,7 +132,7 @@ const Products = ({ filterText = '' }) => {
     <section className="products">
       <div className="container">
         
-        {/* Заголовок секции */}
+        
         <div className="products__header">
           <div className="products__header-left">
             <h2 className="products__title">Products</h2>
@@ -140,7 +149,7 @@ const Products = ({ filterText = '' }) => {
           </button>
         </div>
 
-        {/* Сетка товаров */}
+      
         <div className="products__grid">
           {filteredProducts.map((item) => (
             <ProductCard 

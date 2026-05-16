@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './Header.scss';
 
-// Импортируем картинки и иконки из папки assets/img
 import logo from '../../assets/img/logo.svg';
 import loupe from '../../assets/img/loupe.svg';
 import account from '../../assets/img/account.svg';
@@ -14,19 +13,7 @@ const Header = ({ onSearch }) => {
   const [wishlistCount, setWishlistCount] = useState(0);
   const [cartCount, setCartCount] = useState(0);
 
-  // Загружаем количество товаров в корзине и избранном при монтировании
-  useEffect(() => {
-    // Загрузка корзины
-    const savedCart = JSON.parse(localStorage.getItem('cart')) || [];
-    const cartItemsCount = savedCart.reduce((total, item) => total + item.count, 0);
-    setCartCount(cartItemsCount);
 
-    // Загрузка избранного
-    const savedWishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
-    setWishlistCount(savedWishlist.length);
-  }, []);
-
-  // Функция для обновления счетчиков (можно вызывать при изменениях)
   const updateCounts = () => {
     const savedCart = JSON.parse(localStorage.getItem('cart')) || [];
     const cartItemsCount = savedCart.reduce((total, item) => total + item.count, 0);
@@ -36,20 +23,27 @@ const Header = ({ onSearch }) => {
     setWishlistCount(savedWishlist.length);
   };
 
-  // Слушаем изменения в localStorage
+  
   useEffect(() => {
-    const handleStorageChange = () => {
-      updateCounts();
-    };
+    updateCounts();
+  }, []);
 
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
+  
+  useEffect(() => {
+    const handleCartUpdate = () => updateCounts();
+    
+    window.addEventListener('cartUpdated', handleCartUpdate);
+    window.addEventListener('wishlistUpdated', handleCartUpdate);
+    
+    return () => {
+      window.removeEventListener('cartUpdated', handleCartUpdate);
+      window.removeEventListener('wishlistUpdated', handleCartUpdate);
+    };
   }, []);
 
   const handleSearchChange = (e) => {
     const value = e.target.value;
     setSearchText(value);
-    // Передаем текст поиска в родительский компонент
     if (onSearch) {
       onSearch(value);
     }
@@ -58,8 +52,6 @@ const Header = ({ onSearch }) => {
   return (
     <header className="header">
       <div className="container">
-        
-        {/* ВЕРХНЯЯ ЧАСТЬ (Лого, Поиск, Контакты) */}
         <div className="header__top">
           <a href="/" className="header__logo">
             <img src={logo} alt="Waggy Pet Shop Logo" />
@@ -89,7 +81,6 @@ const Header = ({ onSearch }) => {
           </div>
         </div>
 
-        {/* НИЖНЯЯ ЧАСТЬ (Навигация, Иконки) */}
         <div className="header__bottom">
           <nav className="header__nav">
             <ul>
@@ -120,7 +111,6 @@ const Header = ({ onSearch }) => {
             </Link>
           </div>
         </div>
-
       </div>
     </header>
   );

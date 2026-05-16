@@ -8,11 +8,11 @@
     padding: 0 15px;
   }
 
-  /* --- HEADER --- */
+ 
   &__header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start; // Выравнивание по верху, так как табы ниже
+    align-items: flex-start; 
     margin-bottom: 30px;
     flex-wrap: wrap;
     gap: 20px;
